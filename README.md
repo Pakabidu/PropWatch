@@ -10,6 +10,7 @@ It looks and sounds like a well-used 1940s portable shortwave set: black alligat
 - **Waveband buttons** (ALL, HF, 6 M, 2 M, 70 CM, CB) filter the readings, with a pilot lamp showing each band's condition.
 - **Rocker switches:** **SOUND** (the set's sounds), **MONITOR** (background checks) and **GPS** (use the phone's location).
 - **MOOD LIGHT** knob: the room goes dark around a table lamp and every dial, chart and jewel lamp glows warm orange.
+- **At Christmas** (1 December to 1 February) a string of old painted bulbs is wound round the handle and along the case top, with holly at the handle mounts and a glass bauble under the handle.
 - **Check now** runs every check straight away, to the sound of the valves warming up. A check also runs every time the app opens.
 
 ## In the lid

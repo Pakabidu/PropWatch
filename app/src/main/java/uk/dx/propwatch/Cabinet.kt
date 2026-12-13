@@ -131,7 +131,18 @@ object Hardware {
 }
 
 /** Crackled leather carrying strap on aged copper brackets, with a copper latch at each corner. */
-class HandleView(ctx: Context) : CabinetView(ctx) {
+class HandleView(ctx: Context) : CabinetView(ctx), MoodGlow {
+    /** Christmas lights and decorations, from 1 December to 1 February. */
+    private val lights: ChristmasLights? = if (Season.christmas()) ChristmasLights(d) else null
+    private val twinkle = object : Runnable {
+        override fun run() { lights?.tick(android.os.SystemClock.uptimeMillis()); invalidate(); postDelayed(this, 70) }
+    }
+
+    override fun glows(): List<Glow> = lights?.glows() ?: emptyList()
+
+    override fun onAttachedToWindow() { super.onAttachedToWindow(); if (lights != null) post(twinkle) }
+    override fun onDetachedFromWindow() { removeCallbacks(twinkle); super.onDetachedFromWindow() }
+
     private val strap = paint { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val crack = paint(Color.argb(0x8C, 0x14, 0x0A, 0x06)) { strokeWidth = 0.6f * d }
     private val copper = paint()
@@ -146,6 +157,7 @@ class HandleView(ctx: Context) : CabinetView(ctx) {
         val r = kotlin.random.Random(3)
         cracks.clear()
         repeat(28) { cracks += floatArrayOf(r.nextFloat(), r.nextFloat() * 2 - 1, r.nextFloat() * 2 - 1) }
+        lights?.layout(w.toFloat(), w * 0.32f, w * 0.68f, h - 6 * d, 3 * d)
     }
 
     override fun onDraw(c: Canvas) {
@@ -154,6 +166,7 @@ class HandleView(ctx: Context) : CabinetView(ctx) {
         path.reset(); path.moveTo(l, base); path.cubicTo(l, 3 * d, r, 3 * d, r, base)
         strap.shader = LinearGradient(0f, 0f, 0f, h, Color.rgb(0x8A, 0x4E, 0x36), Color.rgb(0x3A, 0x1E, 0x14), Shader.TileMode.CLAMP)
         strap.strokeWidth = 12 * d
+        lights?.drawBehind(c)
         c.drawPath(path, strap)
         for (k in cracks) {   // fine crazing on the strap's top face
             val x = l + (r - l) * k[0]
@@ -172,6 +185,7 @@ class HandleView(ctx: Context) : CabinetView(ctx) {
             c.drawRoundRect(x - 9 * d, base - 4 * d, x + 9 * d, h, 2 * d, 2 * d, copper)
             c.drawRoundRect(x - 3 * d, base - 9 * d, x + 3 * d, base - 2 * d, 1.5f * d, 1.5f * d, copper)
         }
+        lights?.drawFront(c)
     }
 }
 
